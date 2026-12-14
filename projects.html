@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мои Достижения</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
     <header>
@@ -16,15 +15,18 @@
             <a href="contacts.html">Контакты</a>
         </nav>
     </header>
-    
+
     <main>
+        <!-- Кнопки переключения курсов -->
         <div class="tabs">
-            <button class="tab-button active" onclick="openTab('first-year')">1 Курс</button>
-            <button class="tab-button" onclick="openTab('second-year')">2 Курс</button>
-            <button class="tab-button" onclick="openTab('third-year')">3 Курс</button>
+            <button class="tab-button active" onclick="openTab(event, 'course1')">1 Курс</button>
+            <button class="tab-button" onclick="openTab(event, 'course2')">2 Курс</button>
+            <button class="tab-button" onclick="openTab(event, 'course3')">3 Курс</button>
+            <button class="tab-button" onclick="openTab(event, 'course4')">4 Курс</button>
         </div>
 
-        <div id="first-year" class="tab-content" style="display: block;">
+        <!-- 1 КУРС -->
+        <div id="course1" class="tab-content" style="display: block;">
             <h2>Достижения за первый курс</h2>
             <div class="photo-gallery">
                 <div class="photo-item">
@@ -42,7 +44,8 @@
             </div>
         </div>
 
-        <div id="second-year" class="tab-content" style="display: none;">
+        <!-- 2 КУРС -->
+        <div id="course2" class="tab-content">
             <h2>Достижения за второй курс</h2>
             <div class="photo-gallery">
                 <div class="photo-item">
@@ -60,7 +63,8 @@
             </div>
         </div>
 
-        <div id="third-year" class="tab-content" style="display: none;">
+        <!-- 3 КУРС -->
+        <div id="course3" class="tab-content">
             <h2>Достижения за третий курс</h2>
             <div class="photo-gallery">
                 <div class="photo-item">
@@ -77,29 +81,45 @@
                 </div>
             </div>
         </div>
+
+        <!-- 4 КУРС (НОВЫЙ БЛОК) -->
+        <div id="course4" class="tab-content">
+            <h2>Достижения за четвёртый курс</h2>
+            <div class="photo-gallery">
+                <div class="photo-item">
+                    <img src="assets/achievement4-1.jpg" alt="Достижение 4.1">
+                    <div class="photo-caption">Прохождение курса по SQL</div>
+                </div>
+                <div class="photo-item">
+                    <img src="assets/achievement4-2.jpg" alt="Достижение 4.2">
+                    <div class="photo-caption">Прохождение теста по истории</div>
+                </div>
+                <div class="photo-item">
+                    <img src="assets/achievement4-3.jpg" alt="Достижение 4.3">
+                    <div class="photo-caption">В процессе</div>
+                </div>
+            </div>
+        </div>
     </main>
 
     <footer>
         <p>© 2025 Моё Портфолио. Все права защищены.</p>
     </footer>
 
+    <!-- Скрипт для переключения вкладок -->
     <script>
-        function openTab(tabId) {
-            // Скрыть все вкладки
-            const tabContents = document.getElementsByClassName('tab-content');
-            for (let i = 0; i < tabContents.length; i++) {
-                tabContents[i].style.display = 'none';
+        function openTab(evt, courseName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
             }
-
-            // Убрать active у всех кнопок
-            const tabButtons = document.getElementsByClassName('tab-button');
-            for (let i = 0; i < tabButtons.length; i++) {
-                tabButtons[i].classList.remove('active');
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
             }
-
-            // Показать выбранную вкладку и активировать кнопку
-            document.getElementById(tabId).style.display = 'block';
-            event.currentTarget.classList.add('active');
+            document.getElementById(courseName).style.display = "block";
+            evt.currentTarget.className += " active";
         }
     </script>
 </body>
